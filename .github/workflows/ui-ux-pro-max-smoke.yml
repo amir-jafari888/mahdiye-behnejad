@@ -1,0 +1,51 @@
+name: UI UX Pro Max Smoke Test
+
+on:
+  push:
+    branches:
+      - chore/add-ui-ux-pro-max-rules
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile skill scripts
+        run: |
+          python -m py_compile .agents/skills/ui-ux-pro-max/scripts/*.py
+
+      - name: Test product search with RTL filter
+        run: |
+          python .agents/skills/ui-ux-pro-max/scripts/search.py "Persian beauty salon booking services" --domain product --rtl
+
+      - name: Test style search with RTL filter
+        run: |
+          python .agents/skills/ui-ux-pro-max/scripts/search.py "beauty salon elegant modern" --domain style --rtl
+
+      - name: Test UX domain search
+        run: |
+          python .agents/skills/ui-ux-pro-max/scripts/search.py "accessible booking form validation" --domain ux
+
+      - name: Test design-system generation
+        run: |
+          python .agents/skills/ui-ux-pro-max/scripts/search.py "Persian RTL beauty salon services booking" --design-system --format markdown -p "Mahdiye Behnejad"
+
+      - name: Test design-token export
+        run: |
+          python .agents/skills/ui-ux-pro-max/scripts/search.py "Persian RTL beauty salon services booking" --design-system --tokens css
+
+      - name: Test persistent design-system output
+        run: |
+          python .agents/skills/ui-ux-pro-max/scripts/search.py "Persian RTL beauty salon services booking" --design-system --persist --output-dir "$RUNNER_TEMP/uiux-pro-max-test" -p "Mahdiye Behnejad"
+          test -s "$RUNNER_TEMP/uiux-pro-max-test/design-system/mahdiye-behnejad/MASTER.md"
