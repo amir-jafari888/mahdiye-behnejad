@@ -7,7 +7,7 @@ These rules are mandatory for every visual design, UI implementation, redesign, 
 - Skill entry point: `.agents/skills/ui-ux-pro-max/SKILL.md`.
 - Follow its Query Contract: generate a design system for a new page or system-wide visual direction; use focused domain searches for isolated UX concerns; use stack guidance only after identifying the actual project stack.
 - This project is plain PHP-rendered HTML/CSS with Bootstrap and Swiper. Do not pretend it is a Tailwind or Laravel application. Use the closest applicable HTML/CSS guidance and adapt it to the actual codebase.
-- For the initial visual direction, run the skill's design-system search for a Persian RTL beauty salon / beauty services booking website. Include `--rtl`, inspect the returned RTL compatibility level, and persist the approved design system under `design-system/mahdiye-behnejad/`.
+- For the initial visual direction, run the skill's design-system search for a Persian RTL beauty salon / beauty services booking website and persist the approved design system under `design-system/mahdiye-behnejad/`. The current CLI rejects `--rtl` together with `--design-system`; therefore run separate `--domain style --rtl` and `--domain product --rtl` searches, then inspect each result's `rtl_level` before approving the design direction.
 - Read relevant UX/accessibility guidance and verify recommendations against the actual implementation. Never invent search results or blindly copy a generic template.
 - Keep upstream attribution and MIT license notice. Upstream source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 
